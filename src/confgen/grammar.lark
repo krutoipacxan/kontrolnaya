@@ -1,0 +1,26 @@
+start: def_stmt* dictionary
+
+def_stmt: "def" NAME ":=" value ";"
+
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | dictionary
+      | const_ref
+
+array: "#(" value* ")"
+
+dictionary: "([" [pair ("," pair)* [","]] "])"
+
+pair: NAME ":" value
+
+const_ref: "$" NAME "$"
+
+NAME: /[_a-z]+/
+NUMBER: /[+-]?\d+/
+STRING: /"[^"]*"/
+COMMENT: /\{[^}]*\}/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
